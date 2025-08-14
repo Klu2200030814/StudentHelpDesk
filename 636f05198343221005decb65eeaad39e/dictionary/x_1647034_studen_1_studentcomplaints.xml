@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="69d0dd598343221005decb65eeaad3f5" label="StudentComplaints" max_length="40" name="x_1647034_studen_1_studentcomplaints" type="collection">
+        <element choice="1" label="Department" mandatory="true" max_length="40" name="department" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="IOT" sequence="6" value="iot"/>
+                <element inactive_on_update="false" label="EEE" sequence="2" value="eee"/>
+                <element inactive_on_update="false" label="MECH" sequence="3" value="mech"/>
+                <element inactive_on_update="false" label="CSE" sequence="0" value="cse"/>
+                <element inactive_on_update="false" label="CIVIL" sequence="4" value="civil"/>
+                <element inactive_on_update="false" label="AI/DS" sequence="5" value="ai_ds"/>
+                <element inactive_on_update="false" label="ECE" sequence="1" value="ece"/>
+            </choice>
+        </element>
+        <element default="javascript:current.getTableName();" label="Class" max_length="80" name="sys_class_name" type="sys_class_name"/>
+        <element label="Description" mandatory="true" max_length="400" name="description" type="string"/>
+        <element choice="3" default="new" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="RESLOVED" sequence="2" value="resloved"/>
+                <element inactive_on_update="false" label="NEW" sequence="0" value="new"/>
+                <element inactive_on_update="false" label="IN PROGESS" sequence="1" value="in_progess"/>
+            </choice>
+        </element>
+        <element label="Resloved Note" max_length="4000" name="resloved_note" type="string"/>
+        <element label="Title" mandatory="true" max_length="40" name="title" type="string"/>
+        <element label="Student E-Mail" mandatory="true" max_length="40" name="student_e_mail" type="string_full_utf8"/>
+        <element label="Student Name" mandatory="true" max_length="40" name="student_name" type="string"/>
+        <element display="true" label="Assigned To" max_length="32" name="assigned_to" reference="sys_user" type="reference"/>
+        <index name="index">
+            <element name="assigned_to"/>
+        </index>
+        <index name="index2">
+            <element name="sys_class_name"/>
+        </index>
+    </element>
+</database>
